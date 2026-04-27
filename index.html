@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Resume Verifier</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #1d4ed8;
+      --blue-hover: #1e40af;
+      --blue-soft: #eff6ff;
+      --text: #111827;
+      --sub: #6b7280;
+      --line: #e5e7eb;
+      --bg: #f9fafb;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: #fff;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 60px;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 10;
+    }
+
+    .brand {
+      font-family: 'IBM Plex Serif', serif;
+      font-size: 1.1rem;
+      color: var(--blue);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      color: var(--sub);
+      text-decoration: none;
+      margin-left: 36px;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.hidden { display: none; }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 60px;
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 0 60px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'IBM Plex Serif', serif;
+      font-size: 3rem;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .desc {
+      font-size: 1rem;
+      color: var(--sub);
+      line-height: 1.7;
+      max-width: 400px;
+      margin-bottom: 36px;
+      font-weight: 400;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 12px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--blue-hover); }
+
+    .link-plain {
+      font-size: 0.85rem;
+      color: var(--sub);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .link-plain:hover { color: var(--text); border-color: var(--text); }
+
+    /* CARD PANEL */
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: var(--blue);
+      padding: 20px 24px;
+      color: #fff;
+    }
+
+    .card-header p {
+      font-size: 0.8rem;
+      opacity: 0.75;
+      margin-top: 3px;
+    }
+
+    .card-header h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .metric {
+      padding: 20px 24px;
+      border-right: 1px solid var(--line);
+    }
+    .metric:nth-child(even) { border-right: none; }
+    .metric:nth-child(3), .metric:nth-child(4) { border-top: 1px solid var(--line); }
+
+    .metric-val {
+      font-family: 'IBM Plex Serif', serif;
+      font-size: 1.8rem;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      color: var(--sub);
+      margin-top: 2px;
+    }
+
+    .features {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+
+    .feat-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--blue);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 18px 60px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--sub);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="brand">ResumeVerify</div>
+    <div class="nav-links">
+      <a href="/upload">Upload</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Credential Verification</div>
+      <h1>Every claim on your resume, verified.</h1>
+      <p class="desc">Upload your resume and certificates. We check each certification, internship, and course against official sources and give you a trust score.</p>
+      <div class="actions">
+        <a href="/upload" class="btn">Start Verification</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Verification Engine</h3>
+        <p>Powered by AI + official source cross-checking</p>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val">98%</div>
+          <div class="metric-label">Accuracy</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">12k+</div>
+          <div class="metric-label">Verified resumes</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">&lt;2m</div>
+          <div class="metric-label">Avg. turnaround</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">40+</div>
+          <div class="metric-label">Certificate sources</div>
+        </div>
+      </div>
+      <div class="features">
+        <div class="feat"><span class="feat-dot"></span>Coursera, Udemy, LinkedIn Learning support</div>
+        <div class="feat"><span class="feat-dot"></span>Internship & work experience checks</div>
+        <div class="feat"><span class="feat-dot"></span>Downloadable PDF trust report</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2025 ResumeVerify</span>
+    <span>Privacy · Terms</span>
+  </footer>
+
+</body>
+</html>
